@@ -11,7 +11,7 @@ $result = mysqli_query($conn, "SELECT * FROM tasks");
 <h2>Todo List</h2>
 
 <form action="add.php" method="POST">
-    <input type="text" name="task" required>
+    <input type="text" name="task" required placeholder="Enter a task...">
     <button type="submit">Add Task</button>
 </form>
 
@@ -27,12 +27,14 @@ $result = mysqli_query($conn, "SELECT * FROM tasks");
 
 <?php while($row = mysqli_fetch_assoc($result)): ?>
 <tr>
-    <td><?= $row['id'] ?></td>
-    <td><?= $row['task_name'] ?></td>
-    <td><?= $row['status'] ?></td>
+    <td><?= htmlspecialchars($row['id']) ?></td>
+    <td><?= htmlspecialchars($row['task_name']) ?></td>
+    <td><?= htmlspecialchars($row['status']) ?></td>
     <td>
-        <a href="complete.php?id=<?= $row['id'] ?>">Complete</a> |
-        <a href="delete.php?id=<?= $row['id'] ?>">Delete</a>
+        <?php if ($row['status'] === 'Pending'): ?>
+            <a href="complete.php?id=<?= (int)$row['id'] ?>">Complete</a> |
+        <?php endif; ?>
+        <a href="delete.php?id=<?= (int)$row['id'] ?>">Delete</a>
     </td>
 </tr>
 <?php endwhile; ?>
